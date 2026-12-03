@@ -4,6 +4,8 @@ import path from "node:path";
 import { ALWAYS_REQUIRED, COMPONENT_IDS, completenessOf, type Completeness, type Registry } from "@/lib/core/components";
 import { arr, byRank, computeProfile, num, obj, text } from "@/lib/core/engine";
 import { sanitizeComponents, toPublicProfile, type PublicProfile } from "@/lib/core/publicView";
+import { withEditionMessages, type Edition } from "@/lib/core/edition";
+import { currentEdition } from "./edition";
 import type { Bundle, Profile } from "@/lib/core/types";
 import { fetchBundle } from "./bundle";
 import { cacheKey, dedupe, getFresh, getStale, put } from "./cache";
@@ -64,6 +66,8 @@ export interface PublicMeta {
   upstreamDown: boolean;
   completeness: Completeness;
   components?: Registry;
+  /** Present only when the server runs a restricted edition (absent = full edition, unchanged output). */
+  edition?: Edition;
 }
 
 export interface ProfileView {
@@ -145,11 +149,14 @@ function build(b: Bundle, served: boolean, stale: { ageS: number } | null): Prof
   const { series, source } = chartFrom(b);
   const profile = computeProfile(b);
   const components = sanitizeComponents(b.fetch_meta?.components);
+  const edition = currentEdition();
+  const pub = toPublicProfile(profile, b);
   return {
-    profile: toPublicProfile(profile, b), chart: series, chartSource: source, holders: holderRows(b, profile),
+    profile: edition === "full" ? pub : { ...pub, errors: withEditionMessages(pub.errors, edition) }, chart: series, chartSource: source, holders: holderRows(b, profile),
     meta: {
       mode: b.fixture ? "fixture" : "live", fixtureCase: b.fixture, servedFromCache: served, stale, upstreamDown: upstreamDown(b),
       completeness: completenessOf(b.fetch_meta?.components), ...(components ? { components } : {}),
+      ...(edition === "full" ? {} : { edition }),
     },
   };
 }

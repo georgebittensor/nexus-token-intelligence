@@ -1,16 +1,18 @@
 /** Markdown research note from a profile (pure). Observed vs. modelled values are labelled. */
 import { ATTRIBUTION_TEXT, DISCLAIMER, PRODUCT_NAME } from "./brand";
+import { EDITION_LABEL, EDITION_NOTE, type Edition } from "./edition";
 import type { PublicProfile } from "./publicView";
 
 const f = (x: unknown, d = 4) => (typeof x === "number" && Number.isFinite(x) ? (Math.abs(x) >= 1000 ? x.toLocaleString("en-US", { maximumFractionDigits: 0 }) : x.toPrecision(d)) : "unavailable");
 
-export function profileMarkdown(p: PublicProfile): string {
+export function profileMarkdown(p: PublicProfile, opts: { edition?: Edition } = {}): string {
   const t = p.token;
   const L: string[] = [
     `# ${PRODUCT_NAME} fragility profile: ${t.name ?? "Unknown"} (${t.symbol ?? "?"})`,
     "",
     `> ${ATTRIBUTION_TEXT} ${DISCLAIMER}`,
     "",
+    ...(opts.edition && EDITION_NOTE[opts.edition] ? [`> **${EDITION_LABEL[opts.edition]}.** ${EDITION_NOTE[opts.edition]}`, ""] : []),
     `- Mint: \`${t.mint}\``,
     `- Snapshot: ${p.as_of ?? "unavailable"} · methodology \`${p.methodology_version}\``,
     `- Price (USD): ${f(t.price_usd)} · FDV: ${f(t.fdv_usd)} · Market cap: ${f(t.market_cap_usd)} · 24h volume: ${f(t.volume_24h_usd)}`,

@@ -14,7 +14,7 @@ export async function GET(req: Request, { params }: { params: Promise<{ mint: st
   const stamp = (v.profile.as_of ?? "snapshot").replace(/[^0-9A-Za-z]/g, "").slice(0, 15);
   const name = `nexus-token-intelligence_${v.profile.token.symbol ?? "token"}_${stamp}`.replace(/[^\w.-]/g, "");
   if (format === "md")
-    return new NextResponse(profileMarkdown(v.profile), {
+    return new NextResponse(profileMarkdown(v.profile, { edition: v.meta.edition }), {
       headers: { "content-type": "text/markdown; charset=utf-8", "content-disposition": `attachment; filename="${name}.md"` },
     });
   return new NextResponse(JSON.stringify({ profile: v.profile, meta: v.meta }, null, 1), {

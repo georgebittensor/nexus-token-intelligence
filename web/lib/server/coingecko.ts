@@ -4,6 +4,8 @@ import { budget, BudgetExceededError } from "./budget";
 import { cacheKey, dedupe, getFresh, put } from "./cache";
 import { assertTlsVerification, loadApiKey, redact } from "./credentials";
 import { AUTH_COOLDOWN_S, checkCooldowns, IN_REQUEST_RETRY_LIMIT_S, parseRetryAfter, setCooldown } from "./cooldown";
+import { isExcludedEndpoint } from "@/lib/core/edition";
+import { currentEdition } from "./edition";
 import { UpstreamError } from "./errors";
 
 /**
@@ -52,6 +54,8 @@ function validateArgs(name: EndpointName, a: Args) {
 export async function cgGet(name: EndpointName, args: Args, opts: CgOptions = {}): Promise<CgResult> {
   const tpl: Template = ENDPOINTS[name];
   validateArgs(name, args);
+  // Edition guard: refused locally, BEFORE the cache and any network request (no ledger entry, no cooldown).
+  if (isExcludedEndpoint(currentEdition(), name)) throw new UpstreamError("coingecko", 403, name, "endpoint not included in the configured edition");
   const path = tpl.path(args);
   const query = new URLSearchParams(Object.entries(tpl.query ?? {}).sort()).toString();
   const endpoint = path + (query ? `?${query}` : "");

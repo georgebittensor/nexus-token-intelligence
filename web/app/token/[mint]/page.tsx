@@ -11,6 +11,7 @@ import { RealityCheck } from "@/components/RealityCheck";
 import { SearchBox } from "@/components/SearchBox";
 import { Badge, Panel, SectionHeading, Stat } from "@/components/ui";
 import { isSolanaAddress } from "@/lib/core/base58";
+import { EDITION_LABEL, EDITION_NOTE } from "@/lib/core/edition";
 import { affectedCategories } from "@/lib/core/publicView";
 import { compact, DASH, explorer, price, usd, utc } from "@/lib/format";
 import { buildClientProps } from "@/lib/server/clientProps";
@@ -97,6 +98,7 @@ export default async function TokenPage({ params }: Props) {
         <div className="flex flex-wrap items-center gap-2 text-xs">
           {meta.mode === "fixture" && <Badge tone="amber">synthetic fixture: {meta.fixtureCase}</Badge>}
           {meta.stale && <Badge tone="amber">stale snapshot</Badge>}
+          {meta.edition && <Badge tone="amber">{EDITION_LABEL[meta.edition]}</Badge>}
           <Badge tone="muted">snapshot {utc(p.as_of)}</Badge>
           <a href={`/api/report/${mint}?format=md`} className="rounded-md border border-line-strong px-2.5 py-1 text-muted hover:border-cyan/60 hover:text-text">Report .md</a>
           <a href={`/api/report/${mint}?format=json`} className="rounded-md border border-line-strong px-2.5 py-1 text-muted hover:border-cyan/60 hover:text-text">Evidence .json</a>
@@ -104,6 +106,10 @@ export default async function TokenPage({ params }: Props) {
       </div>
 
       <CompletenessNotice meta={meta} />
+
+      {meta.edition && EDITION_NOTE[meta.edition] && (
+        <div role="note" className="mt-6 rounded-lg border border-amber/40 bg-amber/5 p-4 text-sm text-muted">{EDITION_NOTE[meta.edition]}</div>
+      )}
 
       {notIndexed && (
         <div role="note" className="mt-6 rounded-lg border border-amber/40 bg-amber/5 p-4 text-sm text-muted">
