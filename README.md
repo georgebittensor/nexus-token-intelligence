@@ -12,13 +12,41 @@
 > *Powered by CoinGecko · Data provided by [CoinGecko](https://www.coingecko.com/en/api) · On-chain data provided by [GeckoTerminal](https://www.geckoterminal.com) · on-chain verification via Solana JSON-RPC.*
 > Informational research only, not financial advice. Exit Door results are hypothetical models, not quotes.
 
-Built for the CoinGecko *Long Tail* Solana hackathon (Analytics, Data & Media). Status: **Phase C8 (production readiness) in progress locally: the core application works and the data pipeline and CI have been hardened; not yet deployed or published.**
+## New for the Long Tail hackathon (AI Agents track): the Due Diligence Agent
 
-| Profile & indicators | Exit Door (interactive) | Reality Check |
+**What is new (built from 2026-12-03, inside the 1–15 Dec build window):** the **NEXUS Due Diligence Agent**, a separate
+feature in [`prototype/nexus_agent/`](prototype/nexus_agent/). Give it a Solana mint. It plans its own checks, reads the mint
+account on-chain (mint and freeze authority, supply, Token-2022 extension *state*), pulls CoinGecko token, security,
+pool, price-history, holder and aggregated-listing data, verifies pool accounts on-chain, cross-checks every source
+against the others, applies documented risk rules, and writes a memo in which **every figure links to its evidence**
+(source, endpoint or account, retrieval time, slot, validation status, limitations). It then verifies its own memo:
+an uncited or mismatched number fails the run. It also runs as an **MCP server**, so an AI client can call it and use
+`verify_claims` to check its own summaries against the evidence.
+
+```bash
+cd prototype
+python3 -m nexus_agent run Dy8LQer5oGFiAJ8zJSfCTjuRkLtKBhGpy89VHk8Y3rsB --profile offline      # no key: SYNTHETIC demo
+python3 -m nexus_agent run JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN --profile competition  # live, key file in ~/.config
+```
+
+| Memo summary (live, PYUSD) | Cross-source validation (live, JUP) | Evidence ledger |
 |---|---|---|
-| ![Profile](docs/screenshots/02-profile-useless.png) | ![Exit Door](docs/screenshots/04-exit-door-useless.png) | ![Reality Check](docs/screenshots/05-reality-check-xten.png) |
+| ![Agent memo](docs/agent/screenshots/agent-01-summary-pyusd.png) | ![Validation](docs/agent/screenshots/agent-02-validation-jup.png) | ![Evidence](docs/agent/screenshots/agent-03-evidence-jup.png) |
 
-*Genuine screenshots of the local app with live data captured on 2026-12-02 (snapshot times shown in the images). More in [`docs/screenshots/`](docs/screenshots/).*
+Full documentation: [`docs/agent/README.md`](docs/agent/README.md). What existed before and what is new, with file
+hashes: [`docs/agent/BUILD_LOG.md`](docs/agent/BUILD_LOG.md).
+
+**What existed before:** the NEXUS fragility analytics web app and engine described in the rest of this README (profile,
+indicators, Exit Door, Reality Check). The agent reuses only its low-level HTTP, CoinGecko, Solana RPC, budget and
+address-validation clients.
+
+## The existing NEXUS app
+
+Originally built for the CoinGecko *Long Tail* Solana hackathon (Analytics, Data & Media); the hackathon entry is now the AI Agents track with the agent above. Status: **Phase C8 (production readiness) in progress locally: the core application works and the data pipeline and CI have been hardened; not deployed as a hosted service.**
+
+![Exit Door](docs/screenshots/04-exit-door-useless.png)
+
+*Genuine screenshot of the local app with live data captured on 2026-12-02 (snapshot time shown in the image). The profile, Reality Check and other views are in [`docs/screenshots/`](docs/screenshots/).*
 
 ## Features
 
