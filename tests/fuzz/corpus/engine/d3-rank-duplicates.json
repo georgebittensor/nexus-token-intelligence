@@ -1,0 +1,34 @@
+{
+ "id": "d3-rank-duplicates",
+ "origin": "WS2 audit D-3",
+ "note": "two holders with the same rank and one malformed",
+ "base": "cpmm_verified",
+ "set": [
+  [
+   [
+    "cg",
+    "top_holders",
+    "data",
+    "data",
+    "attributes",
+    "holders",
+    1,
+    "rank"
+   ],
+   "1"
+  ],
+  [
+   [
+    "cg",
+    "top_holders",
+    "data",
+    "data",
+    "attributes",
+    "holders",
+    2,
+    "rank"
+   ],
+   "abc"
+  ]
+ ]
+}

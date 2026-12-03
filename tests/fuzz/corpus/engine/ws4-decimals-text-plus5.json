@@ -1,0 +1,16 @@
+{
+ "id": "ws4-decimals-text-plus5",
+ "origin": "WS4 plan F",
+ "note": "decimals as text '+5'",
+ "base": "cpmm_verified",
+ "set": [
+  [
+   [
+    "rpc",
+    "mint",
+    "decimals"
+   ],
+   "+5"
+  ]
+ ]
+}

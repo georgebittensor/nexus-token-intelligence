@@ -1,0 +1,21 @@
+{
+ "id": "m1-rank-zero-sort",
+ "origin": "M1 sweep",
+ "note": "rank 0 sorts like any other number",
+ "base": "cpmm_verified",
+ "set": [
+  [
+   [
+    "cg",
+    "top_holders",
+    "data",
+    "data",
+    "attributes",
+    "holders",
+    3,
+    "rank"
+   ],
+   "0"
+  ]
+ ]
+}

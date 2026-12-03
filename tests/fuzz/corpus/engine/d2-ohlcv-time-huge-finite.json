@@ -1,0 +1,21 @@
+{
+ "id": "d2-ohlcv-time-huge-finite",
+ "origin": "WS2 audit D-2",
+ "note": "daily time huge-finite",
+ "base": "cpmm_verified",
+ "set": [
+  [
+   [
+    "cg",
+    "ohlcv_day",
+    "data",
+    "data",
+    "attributes",
+    "ohlcv_list",
+    0,
+    0
+   ],
+   1e+300
+  ]
+ ]
+}

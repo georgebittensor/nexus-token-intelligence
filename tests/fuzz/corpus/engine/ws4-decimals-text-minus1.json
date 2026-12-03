@@ -1,0 +1,16 @@
+{
+ "id": "ws4-decimals-text-minus1",
+ "origin": "WS4 plan F",
+ "note": "decimals as text '-1'",
+ "base": "cpmm_verified",
+ "set": [
+  [
+   [
+    "rpc",
+    "mint",
+    "decimals"
+   ],
+   "-1"
+  ]
+ ]
+}

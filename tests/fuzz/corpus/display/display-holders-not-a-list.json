@@ -1,0 +1,19 @@
+{
+ "id": "display-holders-not-a-list",
+ "origin": "WS4",
+ "note": "holders value is not a list",
+ "base": "cpmm_verified",
+ "set": [
+  [
+   [
+    "cg",
+    "top_holders",
+    "data",
+    "data",
+    "attributes",
+    "holders"
+   ],
+   "oops"
+  ]
+ ]
+}

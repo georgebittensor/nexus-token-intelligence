@@ -1,0 +1,16 @@
+{
+ "id": "ws4-decimals-text-007",
+ "origin": "WS4 plan F",
+ "note": "decimals as text '007'",
+ "base": "cpmm_verified",
+ "set": [
+  [
+   [
+    "rpc",
+    "mint",
+    "decimals"
+   ],
+   "007"
+  ]
+ ]
+}

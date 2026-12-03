@@ -1,0 +1,15 @@
+{
+ "id": "rpc-http-429-ra-date",
+ "origin": "WS4 plan F",
+ "note": "HTTP 429 with an HTTP-date Retry-After 60 s ahead: cooldown",
+ "case": {
+  "client": "rpc",
+  "status": 429,
+  "ra": "+60s",
+  "body": "{}"
+ },
+ "expect": {
+  "cause": "rate-limited",
+  "calls": 1
+ }
+}

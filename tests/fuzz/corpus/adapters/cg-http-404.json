@@ -1,0 +1,15 @@
+{
+ "id": "cg-http-404",
+ "origin": "WS4 plan F",
+ "note": "CoinGecko 404 is not-found, not retried",
+ "case": {
+  "client": "cg",
+  "status": 404,
+  "ra": null,
+  "body": "{}"
+ },
+ "expect": {
+  "cause": "not-found",
+  "calls": 1
+ }
+}

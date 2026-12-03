@@ -1,0 +1,178 @@
+{
+ "sample_mint": "2j5SaS7xy776qCBpyPQbZjyQSAtKiFgrwjfErthnW2ZM",
+ "probes": [
+  {
+   "endpoint_name": "Token holders chart",
+   "purpose": "holder-count history",
+   "auth": "x-cg-pro-api-key header",
+   "endpoint": "/onchain/networks/solana/tokens/2j5SaS7xy776qCBpyPQbZjyQSAtKiFgrwjfErthnW2ZM/holders_chart",
+   "http_status": 200,
+   "from_cache": false,
+   "retrieved_at": "2026-12-02T02:16:46+00:00",
+   "fields_present": {
+    "data/attributes/token_holders_list": true
+   },
+   "records": 26,
+   "available": true
+  },
+  {
+   "endpoint_name": "Top traders",
+   "purpose": "PnL-ranked traders for a token",
+   "auth": "x-cg-pro-api-key header",
+   "endpoint": "/onchain/networks/solana/tokens/2j5SaS7xy776qCBpyPQbZjyQSAtKiFgrwjfErthnW2ZM/top_traders",
+   "http_status": 200,
+   "from_cache": false,
+   "retrieved_at": "2026-12-02T02:16:53+00:00",
+   "fields_present": {
+    "data/attributes/traders": true
+   },
+   "records": 10,
+   "available": true
+  },
+  {
+   "endpoint_name": "Token trades",
+   "purpose": "recent swaps (last 24h)",
+   "auth": "x-cg-pro-api-key header",
+   "endpoint": "/onchain/networks/solana/tokens/2j5SaS7xy776qCBpyPQbZjyQSAtKiFgrwjfErthnW2ZM/trades",
+   "http_status": 200,
+   "from_cache": false,
+   "retrieved_at": "2026-12-02T02:17:17+00:00",
+   "fields_present": {
+    "data": true
+   },
+   "records": 300,
+   "available": true
+  },
+  {
+   "endpoint_name": "Simple token price (multi)",
+   "purpose": "batched price/mcap/volume/reserve",
+   "auth": "x-cg-pro-api-key header",
+   "endpoint": "/onchain/simple/networks/solana/token_price/Dz9mQ9NzkBcCsuGPFJ3r1bS4wgqKMHBPiVuniW8Mbonk,2j5SaS7xy776qCBpyPQbZjyQSAtKiFgrwjfErthnW2ZM,6GmAFSYs4gk3FDao5FzzySQpPZaWsa4rUJHacpMpUNgx,DEW9dSN6QpWyNthphCpMmAbZP1Q4cEKR9xQXAri98WDP,82B14d4Wt3UpA7nFf5weMcUCNHkwDFt1Dhz1SZS95mYp,DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+   "http_status": 200,
+   "from_cache": false,
+   "retrieved_at": "2026-12-02T02:17:22+00:00",
+   "fields_present": {
+    "data/attributes/token_prices": true,
+    "data/attributes/total_reserve_in_usd": true
+   },
+   "records": null,
+   "available": true
+  },
+  {
+   "endpoint_name": "Pools multi + composition",
+   "purpose": "batched pool reserves incl. per-side balances",
+   "auth": "x-cg-pro-api-key header",
+   "endpoint": "/onchain/networks/solana/pools/multi/Fe7bpDYCs74GqiCUF14HwgUMToPKV1d9mDYVX5BTohFr,4XtavTkbwQpoTiQWswbyvBF3z4Cj5CjjfGGiDMZFk116,EFpHW3G9BfcoA19yME8AmzaoCTVPgZ9juGsdRqDe1Hpf,GvR6ZGhxFrh2MDdzX2wLtEhCwaFKZPCRE1e2Hn4gFhtr,ATe287quS14THv5SjdCbXvBhNaPHepoytjdhHCJJ8Syd,DfHEafDf9vk6tJzo7UEUQK6hMWnikzFvvW55WsxDyJuU,F9Znq87oHdQ8CS2R7fvqsKrXqgRZjx6qyg6cqPrLNwpq,Cn3A8CjrTqbAZ9drYkE2KBkCdnorSNdCg4rrmjtWqF4j,62rkHxEKbyX6q4oQYijtNcT24cCD78wUoqaFTa7GDQo8,BRJ4rw1GZNHhB6bkjbus8Tkdex7Nyv2TZUZfuX9mZ5Nc",
+   "http_status": 200,
+   "from_cache": false,
+   "retrieved_at": "2026-12-02T02:17:29+00:00",
+   "fields_present": {
+    "data/attributes/base_token_balance": true,
+    "data/attributes/quote_token_liquidity_usd": true
+   },
+   "records": 10,
+   "available": true
+  },
+  {
+   "endpoint_name": "Trending pools (Solana)",
+   "purpose": "discovery",
+   "auth": "x-cg-pro-api-key header",
+   "endpoint": "/onchain/networks/solana/trending_pools",
+   "http_status": 200,
+   "from_cache": false,
+   "retrieved_at": "2026-12-02T02:17:32+00:00",
+   "fields_present": {
+    "data": true
+   },
+   "records": 20,
+   "available": true
+  },
+  {
+   "endpoint_name": "New pools (Solana)",
+   "purpose": "discovery (<48h)",
+   "auth": "x-cg-pro-api-key header",
+   "endpoint": "/onchain/networks/solana/new_pools",
+   "http_status": 200,
+   "from_cache": false,
+   "retrieved_at": "2026-12-02T02:17:43+00:00",
+   "fields_present": {
+    "data": true
+   },
+   "records": 20,
+   "available": true
+  },
+  {
+   "endpoint_name": "Coin by contract (BONK)",
+   "purpose": "CEX+DEX aggregated coin data via Solana contract",
+   "auth": "x-cg-pro-api-key header",
+   "endpoint": "/coins/solana/contract/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+   "http_status": 200,
+   "from_cache": false,
+   "retrieved_at": "2026-12-02T02:17:53+00:00",
+   "fields_present": {
+    "id": true,
+    "market_data/current_price/usd": true,
+    "market_data/fully_diluted_valuation/usd": true
+   },
+   "records": null,
+   "available": true
+  },
+  {
+   "endpoint_name": "Coin market chart 90d (bonk)",
+   "purpose": "aggregated historical price/volume/mcap",
+   "auth": "x-cg-pro-api-key header",
+   "endpoint": "/coins/bonk/market_chart",
+   "http_status": 200,
+   "from_cache": false,
+   "retrieved_at": "2026-12-02T02:17:59+00:00",
+   "fields_present": {
+    "prices": true,
+    "total_volumes": true,
+    "market_caps": true
+   },
+   "records": 91,
+   "available": true
+  },
+  {
+   "endpoint_name": "Token info: non-token address",
+   "purpose": "invalid-token handling (valid base58, not a mint)",
+   "auth": "x-cg-pro-api-key header",
+   "endpoint": "/onchain/networks/solana/tokens/11111111111111111111111111111111/info",
+   "http_status": 404,
+   "error_code": 404,
+   "error": "Not found",
+   "available": false
+  },
+  {
+   "endpoint_name": "Ping with invalid key",
+   "purpose": "authentication failure handling",
+   "auth": "invalid key",
+   "endpoint": "/onchain/.../info",
+   "http_status": 401,
+   "error_code": 10002,
+   "error": "API Key Missing",
+   "available": false
+  },
+  {
+   "endpoint_name": "API usage (/key)",
+   "purpose": "plan, rate limit, credits",
+   "endpoint": "/key",
+   "http_status": 200,
+   "available": true,
+   "plan_reported": "Other",
+   "rate_limit_request_per_minute": 500,
+   "monthly_call_credit": 500000,
+   "current_total_monthly_calls": 68
+  }
+ ],
+ "ledger": {
+  "limit": 100,
+  "used": 70,
+  "remaining": 30,
+  "by_status": {
+   "200": 68,
+   "404": 1,
+   "401": 1
+  }
+ }
+}

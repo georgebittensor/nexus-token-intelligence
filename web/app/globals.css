@@ -1,0 +1,44 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #070b14;
+  --color-panel: #0c1322;
+  --color-panel-2: #111a2c;
+  --color-line: #1d2a42;
+  --color-line-strong: #2a3a58;
+  --color-text: #e7edf7;
+  --color-muted: #93a3bf;
+  --color-faint: #8594b0; /* ≥4.5:1 on ink/panel/panel-2 (WCAG AA) */
+  --color-emerald: #34d399;
+  --color-cyan: #22d3ee;
+  --color-amber: #fbbf24;
+  --color-red: #f87171;
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji";
+  --font-mono: ui-monospace, "SFMono-Regular", "JetBrains Mono", Menlo, Consolas, monospace;
+}
+
+:root { color-scheme: dark; }
+html { background: var(--color-ink); }
+body {
+  background:
+    radial-gradient(1200px 600px at 80% -10%, rgba(34, 211, 238, 0.06), transparent 60%),
+    radial-gradient(900px 500px at -10% 10%, rgba(52, 211, 153, 0.05), transparent 60%),
+    var(--color-ink);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+.num { font-variant-numeric: tabular-nums; font-feature-settings: "tnum"; }
+.grid-bg {
+  background-image: linear-gradient(rgba(147, 163, 191, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(147, 163, 191, 0.06) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+@layer base {
+  /* In a layer so component utilities (e.g. focus-visible:outline-none) can override it. */
+  :focus-visible { outline: 2px solid var(--color-cyan); outline-offset: 2px; border-radius: 4px; }
+}
+details > summary { cursor: pointer; list-style: none; }
+details > summary::-webkit-details-marker { display: none; }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+input[type="range"] { accent-color: var(--color-cyan); }

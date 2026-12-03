@@ -1,0 +1,16 @@
+{
+ "id": "ws4-decimals-number-2p53m1",
+ "origin": "WS4 plan F",
+ "note": "mint decimals as a JSON number (2p53m1)",
+ "base": "cpmm_verified",
+ "set": [
+  [
+   [
+    "rpc",
+    "mint",
+    "decimals"
+   ],
+   9007199254740991
+  ]
+ ]
+}

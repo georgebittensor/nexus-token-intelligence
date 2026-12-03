@@ -1,0 +1,15 @@
+{
+ "id": "cg-http-429-ra-120",
+ "origin": "WS4 plan F",
+ "note": "CoinGecko 429 with Retry-After 120: cooldown",
+ "case": {
+  "client": "cg",
+  "status": 429,
+  "ra": "120",
+  "body": "{}"
+ },
+ "expect": {
+  "cause": "rate-limited",
+  "calls": 1
+ }
+}

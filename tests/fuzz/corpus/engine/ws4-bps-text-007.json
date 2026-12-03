@@ -1,0 +1,20 @@
+{
+ "id": "ws4-bps-text-007",
+ "origin": "WS4 plan F",
+ "note": "basis points as text '007'",
+ "base": "token2022_fee",
+ "set": [
+  [
+   [
+    "rpc",
+    "mint",
+    "extensions",
+    0,
+    "state",
+    "newerTransferFee",
+    "transferFeeBasisPoints"
+   ],
+   "007"
+  ]
+ ]
+}

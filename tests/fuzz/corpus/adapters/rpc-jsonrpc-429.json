@@ -1,0 +1,15 @@
+{
+ "id": "rpc-jsonrpc-429",
+ "origin": "WS4 plan F",
+ "note": "a JSON-RPC 429 error is rate-limited",
+ "case": {
+  "client": "rpc",
+  "status": 200,
+  "ra": null,
+  "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"error\":{\"code\":429,\"message\":\"x\"}}"
+ },
+ "expect": {
+  "cause": "rate-limited",
+  "calls": 1
+ }
+}

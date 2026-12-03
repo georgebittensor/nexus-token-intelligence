@@ -1,0 +1,20 @@
+{
+ "id": "ws4-bps-text-minus1",
+ "origin": "WS4 plan F",
+ "note": "basis points as text '-1'",
+ "base": "token2022_fee",
+ "set": [
+  [
+   [
+    "rpc",
+    "mint",
+    "extensions",
+    0,
+    "state",
+    "newerTransferFee",
+    "transferFeeBasisPoints"
+   ],
+   "-1"
+  ]
+ ]
+}

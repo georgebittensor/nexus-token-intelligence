@@ -1,0 +1,15 @@
+{
+ "id": "cg-http-403",
+ "origin": "WS4 plan F",
+ "note": "CoinGecko 403: endpoint cooldown, auth-config",
+ "case": {
+  "client": "cg",
+  "status": 403,
+  "ra": "120",
+  "body": "{}"
+ },
+ "expect": {
+  "cause": "auth-config",
+  "calls": 1
+ }
+}

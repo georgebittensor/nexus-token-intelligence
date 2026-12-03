@@ -1,0 +1,20 @@
+{
+ "id": "d2-ohlcv-row-not-a-list",
+ "origin": "WS2 audit D-2",
+ "note": "a row that is not a list",
+ "base": "cpmm_verified",
+ "set": [
+  [
+   [
+    "cg",
+    "ohlcv_day",
+    "data",
+    "data",
+    "attributes",
+    "ohlcv_list",
+    0
+   ],
+   "row"
+  ]
+ ]
+}

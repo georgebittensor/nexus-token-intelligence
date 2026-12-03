@@ -1,0 +1,15 @@
+{
+ "id": "rpc-2p53m1-numeric",
+ "origin": "WS4 plan F",
+ "note": "2^53-1 stays a number",
+ "case": {
+  "client": "rpc",
+  "status": 200,
+  "ra": null,
+  "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"result\":{\"value\":{\"amount\":9007199254740991,\"decimals\":6}}}",
+  "literal": "9007199254740991"
+ },
+ "expect": {
+  "exactAmount": 9007199254740991
+ }
+}

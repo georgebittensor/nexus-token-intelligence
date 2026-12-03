@@ -1,0 +1,21 @@
+{
+ "id": "display-ohlcv-not-a-list",
+ "origin": "WS4",
+ "note": "ohlcv_list is not a list",
+ "base": "cpmm_verified",
+ "set": [
+  [
+   [
+    "cg",
+    "ohlcv_day",
+    "data",
+    "data",
+    "attributes",
+    "ohlcv_list"
+   ],
+   {
+    "a": 1
+   }
+  ]
+ ]
+}

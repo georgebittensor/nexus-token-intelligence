@@ -1,0 +1,24 @@
+{
+ "id": "d3-percentage-overflow-text",
+ "origin": "WS2 audit D-3",
+ "note": "percentage overflow-text: shown as missing",
+ "base": "cpmm_verified",
+ "set": [
+  [
+   [
+    "cg",
+    "top_holders",
+    "data",
+    "data",
+    "attributes",
+    "holders",
+    0,
+    "percentage"
+   ],
+   "1e400"
+  ]
+ ],
+ "expect": {
+  "pctOfFirstHolder": null
+ }
+}

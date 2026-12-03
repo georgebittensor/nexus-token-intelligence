@@ -1,0 +1,23 @@
+{
+ "id": "m1-number-coercion-rank-array",
+ "origin": "M1 sweep",
+ "note": "Number([1]) coerces to 1 in JS; both engines must treat a list rank as missing",
+ "base": "cpmm_verified",
+ "set": [
+  [
+   [
+    "cg",
+    "top_holders",
+    "data",
+    "data",
+    "attributes",
+    "holders",
+    0,
+    "rank"
+   ],
+   [
+    1
+   ]
+  ]
+ ]
+}

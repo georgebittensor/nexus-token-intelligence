@@ -1,0 +1,15 @@
+{
+ "id": "rpc-http-408",
+ "origin": "WS4 plan F",
+ "note": "408 is transient and retried",
+ "case": {
+  "client": "rpc",
+  "status": 408,
+  "ra": null,
+  "body": "{}"
+ },
+ "expect": {
+  "cause": "transient",
+  "calls": 2
+ }
+}

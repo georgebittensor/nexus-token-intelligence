@@ -1,0 +1,26 @@
+{
+ "id": "d2-time-array",
+ "origin": "WS2 audit D-2",
+ "note": "daily time array: the row is skipped",
+ "base": "cpmm_verified",
+ "set": [
+  [
+   [
+    "cg",
+    "ohlcv_day",
+    "data",
+    "data",
+    "attributes",
+    "ohlcv_list",
+    0,
+    0
+   ],
+   [
+    1795996800
+   ]
+  ]
+ ],
+ "expect": {
+  "chartLength": 39
+ }
+}

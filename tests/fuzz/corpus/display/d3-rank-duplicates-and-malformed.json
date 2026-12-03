@@ -1,0 +1,49 @@
+{
+ "id": "d3-rank-duplicates-and-malformed",
+ "origin": "WS2 audit D-3",
+ "note": "a duplicate rank and two malformed ranks: unique React keys, no NaN",
+ "base": "cpmm_verified",
+ "set": [
+  [
+   [
+    "cg",
+    "top_holders",
+    "data",
+    "data",
+    "attributes",
+    "holders",
+    1,
+    "rank"
+   ],
+   "1"
+  ],
+  [
+   [
+    "cg",
+    "top_holders",
+    "data",
+    "data",
+    "attributes",
+    "holders",
+    2,
+    "rank"
+   ],
+   "abc"
+  ],
+  [
+   [
+    "cg",
+    "top_holders",
+    "data",
+    "data",
+    "attributes",
+    "holders",
+    3,
+    "rank"
+   ],
+   {
+    "$num": "Infinity"
+   }
+  ]
+ ]
+}

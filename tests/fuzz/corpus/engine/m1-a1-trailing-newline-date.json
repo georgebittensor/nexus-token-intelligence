@@ -1,0 +1,16 @@
+{
+ "id": "m1-a1-trailing-newline-date",
+ "origin": "M1 A1",
+ "note": "a timestamp with a trailing newline is invalid",
+ "base": "cpmm_verified",
+ "set": [
+  [
+   [
+    "rpc",
+    "mint",
+    "fetched_at"
+   ],
+   "2026-12-01T11:59:00Z\n"
+  ]
+ ]
+}

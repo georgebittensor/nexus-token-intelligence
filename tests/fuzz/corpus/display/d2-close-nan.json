@@ -1,0 +1,26 @@
+{
+ "id": "d2-close-nan",
+ "origin": "WS2 audit D-2",
+ "note": "daily close nan: the row is skipped",
+ "base": "cpmm_verified",
+ "set": [
+  [
+   [
+    "cg",
+    "ohlcv_day",
+    "data",
+    "data",
+    "attributes",
+    "ohlcv_list",
+    0,
+    4
+   ],
+   {
+    "$num": "NaN"
+   }
+  ]
+ ],
+ "expect": {
+  "chartLength": 39
+ }
+}

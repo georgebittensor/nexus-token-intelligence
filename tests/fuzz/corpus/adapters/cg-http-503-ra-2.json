@@ -1,0 +1,16 @@
+{
+ "id": "cg-http-503-ra-2",
+ "origin": "WS4 plan F",
+ "note": "CoinGecko 503 with Retry-After 2: retried after at least 2 s",
+ "case": {
+  "client": "cg",
+  "status": 503,
+  "ra": "2",
+  "body": "{}"
+ },
+ "expect": {
+  "cause": "transient",
+  "calls": 3,
+  "minSleepMs": 2000
+ }
+}

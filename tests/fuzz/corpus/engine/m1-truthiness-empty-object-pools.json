@@ -1,0 +1,15 @@
+{
+ "id": "m1-truthiness-empty-object-pools",
+ "origin": "M1 sweep",
+ "note": "{} pools map",
+ "base": "cpmm_verified",
+ "set": [
+  [
+   [
+    "rpc",
+    "pools"
+   ],
+   {}
+  ]
+ ]
+}

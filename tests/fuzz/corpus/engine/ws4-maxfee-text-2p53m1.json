@@ -1,0 +1,20 @@
+{
+ "id": "ws4-maxfee-text-2p53m1",
+ "origin": "WS4 plan F",
+ "note": "maximumFee as text (2p53m1)",
+ "base": "token2022_fee",
+ "set": [
+  [
+   [
+    "rpc",
+    "mint",
+    "extensions",
+    0,
+    "state",
+    "newerTransferFee",
+    "maximumFee"
+   ],
+   "9007199254740991"
+  ]
+ ]
+}

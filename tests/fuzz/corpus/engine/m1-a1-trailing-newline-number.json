@@ -1,0 +1,19 @@
+{
+ "id": "m1-a1-trailing-newline-number",
+ "origin": "M1 A1",
+ "note": "'5\\n' is not a number in either engine",
+ "base": "cpmm_verified",
+ "set": [
+  [
+   [
+    "cg",
+    "token",
+    "data",
+    "data",
+    "attributes",
+    "fdv_usd"
+   ],
+   "5\n"
+  ]
+ ]
+}

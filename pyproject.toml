@@ -1,0 +1,16 @@
+[project]
+name = "nexus-solscan-prototype"
+version = "0.1.0"
+description = "NEXUS SOLSCAN Phase C6 proof of concept: explainable Solana token fragility analytics"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+dependencies = []  # runtime uses the Python standard library only
+
+[project.optional-dependencies]
+test = ["pytest==9.2.0"]
+
+[tool.pytest.ini_options]
+pythonpath = ["prototype", "tests"]
+testpaths = ["tests"]
+markers = ["live: hits real network APIs (deselected by default; run with -m live)"]
+addopts = "-m 'not live'"

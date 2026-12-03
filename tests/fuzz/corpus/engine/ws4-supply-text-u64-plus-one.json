@@ -1,0 +1,16 @@
+{
+ "id": "ws4-supply-text-u64-plus-one",
+ "origin": "WS4 plan F",
+ "note": "supply above u64::MAX as text",
+ "base": "cpmm_verified",
+ "set": [
+  [
+   [
+    "rpc",
+    "mint",
+    "supply_raw"
+   ],
+   "18446744073709551616"
+  ]
+ ]
+}

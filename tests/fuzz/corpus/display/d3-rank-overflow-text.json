@@ -1,0 +1,24 @@
+{
+ "id": "d3-rank-overflow-text",
+ "origin": "WS2 audit D-3",
+ "note": "holder rank overflow-text: rank null, ranked last, shown as missing",
+ "base": "cpmm_verified",
+ "set": [
+  [
+   [
+    "cg",
+    "top_holders",
+    "data",
+    "data",
+    "attributes",
+    "holders",
+    0,
+    "rank"
+   ],
+   "1e400"
+  ]
+ ],
+ "expect": {
+  "lastRank": null
+ }
+}

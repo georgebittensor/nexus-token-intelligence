@@ -1,0 +1,24 @@
+{
+ "id": "d2-time-just-beyond-date-range",
+ "origin": "WS2 audit D-2",
+ "note": "daily time just-beyond-date-range: the row is skipped",
+ "base": "cpmm_verified",
+ "set": [
+  [
+   [
+    "cg",
+    "ohlcv_day",
+    "data",
+    "data",
+    "attributes",
+    "ohlcv_list",
+    0,
+    0
+   ],
+   8640000000001
+  ]
+ ],
+ "expect": {
+  "chartLength": 39
+ }
+}

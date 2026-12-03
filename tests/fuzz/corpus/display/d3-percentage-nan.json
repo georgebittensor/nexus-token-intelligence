@@ -1,0 +1,26 @@
+{
+ "id": "d3-percentage-nan",
+ "origin": "WS2 audit D-3",
+ "note": "percentage nan: shown as missing",
+ "base": "cpmm_verified",
+ "set": [
+  [
+   [
+    "cg",
+    "top_holders",
+    "data",
+    "data",
+    "attributes",
+    "holders",
+    0,
+    "percentage"
+   ],
+   {
+    "$num": "NaN"
+   }
+  ]
+ ],
+ "expect": {
+  "pctOfFirstHolder": null
+ }
+}

@@ -1,0 +1,15 @@
+{
+ "id": "ws4-epoch-number-u64max",
+ "origin": "WS4 plan F",
+ "note": "epoch as a JSON number (u64max)",
+ "base": "token2022_fee",
+ "set": [
+  [
+   [
+    "rpc",
+    "epoch"
+   ],
+   18446744073709551615
+  ]
+ ]
+}

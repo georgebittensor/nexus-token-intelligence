@@ -1,0 +1,39 @@
+{
+ "id": "d5-sum-cancellation-seed-1845958007",
+ "origin": "M1.5 D-5 (fuzz random seed 1845958007)",
+ "note": "Extreme cancellation: one pool valued at about 1.8e19 USD (a 2^64 balance read as a price-side amount) next to pools of 25,000-200,000 USD; removing the largest pool cancels almost all of the total. Before D-5 the engines differed by one rounding step (TypeScript 524288 vs Python 516096 for largest_removed.X_tokens). expect: exact values from math.fsum of pools_used[].exit_usd (correctly rounded), required bit for bit in both engines.",
+ "base": "malformed_keys",
+ "set": [
+  [
+   [
+    "cg",
+    "top_holders",
+    "data",
+    "data",
+    "attributes",
+    "holders",
+    11,
+    "rank"
+   ],
+   "2026-12-01T11:30:00Z\n"
+  ],
+  [
+   [
+    "cg",
+    "pools_multi",
+    "data",
+    "data",
+    1,
+    "attributes",
+    "quote_token_balance"
+   ],
+   "18446744073709551616"
+  ]
+ ],
+ "expect": {
+  "exit_door.scenarios.baseline.Y_usd": 1.844674407370981e+19,
+  "exit_door.scenarios.baseline.X_tokens": 3.689348814741962e+19,
+  "exit_door.scenarios.largest_removed.Y_usd": 258048.0,
+  "exit_door.scenarios.largest_removed.X_tokens": 516096.0
+ }
+}

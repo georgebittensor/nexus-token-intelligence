@@ -1,0 +1,16 @@
+{
+ "id": "ws4-decimals-256",
+ "origin": "WS4 plan F",
+ "note": "decimals bound 256",
+ "base": "cpmm_verified",
+ "set": [
+  [
+   [
+    "rpc",
+    "mint",
+    "decimals"
+   ],
+   256
+  ]
+ ]
+}

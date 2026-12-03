@@ -1,0 +1,23 @@
+{
+ "id": "m1-number-coercion-percentage-array",
+ "origin": "M1 sweep",
+ "note": "list percentage must not coerce",
+ "base": "cpmm_verified",
+ "set": [
+  [
+   [
+    "cg",
+    "top_holders",
+    "data",
+    "data",
+    "attributes",
+    "holders",
+    0,
+    "percentage"
+   ],
+   [
+    5
+   ]
+  ]
+ ]
+}

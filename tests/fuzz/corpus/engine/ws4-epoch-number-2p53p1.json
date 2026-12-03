@@ -1,0 +1,15 @@
+{
+ "id": "ws4-epoch-number-2p53p1",
+ "origin": "WS4 plan F",
+ "note": "epoch as a JSON number (2p53p1)",
+ "base": "token2022_fee",
+ "set": [
+  [
+   [
+    "rpc",
+    "epoch"
+   ],
+   9007199254740993
+  ]
+ ]
+}

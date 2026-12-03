@@ -1,0 +1,20 @@
+{
+ "id": "ws4-bps-10000",
+ "origin": "WS4 plan F",
+ "note": "basis-point bound 10000",
+ "base": "token2022_fee",
+ "set": [
+  [
+   [
+    "rpc",
+    "mint",
+    "extensions",
+    0,
+    "state",
+    "newerTransferFee",
+    "transferFeeBasisPoints"
+   ],
+   10000
+  ]
+ ]
+}

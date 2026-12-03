@@ -1,0 +1,16 @@
+{
+ "id": "m1-impossible-date-feb30",
+ "origin": "M1 sweep",
+ "note": "30 February must be rejected, not rolled over",
+ "base": "cpmm_verified",
+ "set": [
+  [
+   [
+    "cg",
+    "token",
+    "fetched_at"
+   ],
+   "2026-02-30T00:00:00Z"
+  ]
+ ]
+}

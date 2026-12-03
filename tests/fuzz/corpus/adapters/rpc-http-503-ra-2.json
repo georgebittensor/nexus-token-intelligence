@@ -1,0 +1,16 @@
+{
+ "id": "rpc-http-503-ra-2",
+ "origin": "WS4 plan F",
+ "note": "503 with Retry-After 2: one retry after at least 2 s",
+ "case": {
+  "client": "rpc",
+  "status": 503,
+  "ra": "2",
+  "body": "{}"
+ },
+ "expect": {
+  "cause": "transient",
+  "calls": 2,
+  "minSleepMs": 2000
+ }
+}

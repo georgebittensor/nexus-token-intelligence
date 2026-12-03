@@ -1,0 +1,21 @@
+{
+ "id": "d2-ohlcv-close-overflow-text",
+ "origin": "WS2 audit D-2",
+ "note": "daily close overflow-text",
+ "base": "cpmm_verified",
+ "set": [
+  [
+   [
+    "cg",
+    "ohlcv_day",
+    "data",
+    "data",
+    "attributes",
+    "ohlcv_list",
+    0,
+    4
+   ],
+   "1e400"
+  ]
+ ]
+}

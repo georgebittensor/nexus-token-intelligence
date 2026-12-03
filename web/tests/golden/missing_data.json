@@ -1,0 +1,499 @@
+{
+ "bundle": {
+  "assembled_at": "2026-12-01T12:00:00+00:00",
+  "cg": {
+   "info": {
+    "data": null,
+    "endpoint": "info",
+    "error": "HTTP 500",
+    "status": 500
+   },
+   "ohlcv_day": {
+    "data": null,
+    "endpoint": "ohlcv_day",
+    "error": "HTTP 500",
+    "status": 500
+   },
+   "pools": {
+    "data": {
+     "data": [
+      {
+       "attributes": {
+        "address": "3SKuciWcKCoTAUY5U1LZzRx5SJiVTCfQ2hnwFzqVk6ow",
+        "base_token_price_usd": "0.5",
+        "name": "P-3SKu",
+        "quote_token_price_usd": "100",
+        "reserve_in_usd": "400000",
+        "volume_usd": {
+         "h24": "800000"
+        }
+       },
+       "relationships": {
+        "base_token": {
+         "data": {
+          "id": "solana_Db9nfL9jn693nQYyfFLowxUUwgguPAUQdTrRBtAYqX4t"
+         }
+        },
+        "dex": {
+         "data": {
+          "id": "pumpswap"
+         }
+        },
+        "quote_token": {
+         "data": {
+          "id": "solana_So11111111111111111111111111111111111111112"
+         }
+        }
+       }
+      },
+      {
+       "attributes": {
+        "address": "8VYw9qi5DeWgZyKxhHZJqDcunBmRvp1vLgu8QExNP2BE",
+        "base_token_price_usd": "0.5",
+        "name": "P-8VYw",
+        "quote_token_price_usd": "1",
+        "reserve_in_usd": "100000",
+        "volume_usd": {
+         "h24": "100000"
+        }
+       },
+       "relationships": {
+        "base_token": {
+         "data": {
+          "id": "solana_Db9nfL9jn693nQYyfFLowxUUwgguPAUQdTrRBtAYqX4t"
+         }
+        },
+        "dex": {
+         "data": {
+          "id": "meteora"
+         }
+        },
+        "quote_token": {
+         "data": {
+          "id": "solana_EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+         }
+        }
+       }
+      }
+     ],
+     "included": [
+      {
+       "attributes": {
+        "name": "PumpSwap"
+       },
+       "id": "pumpswap",
+       "type": "dex"
+      },
+      {
+       "attributes": {
+        "name": "Meteora"
+       },
+       "id": "meteora",
+       "type": "dex"
+      }
+     ]
+    },
+    "endpoint": "/onchain/networks/solana/tokens/Db9nfL9jn693nQYyfFLowxUUwgguPAUQdTrRBtAYqX4t/pools",
+    "fetched_at": "2026-12-01T11:58:10+00:00"
+   },
+   "pools_multi": {
+    "data": null,
+    "endpoint": "pools_multi",
+    "error": "HTTP 500",
+    "status": 500
+   },
+   "token": {
+    "data": {
+     "data": {
+      "attributes": {
+       "decimals": "6",
+       "fdv_usd": "5000000",
+       "market_cap_usd": "4000000",
+       "name": "Synthetic",
+       "price_usd": "0.5",
+       "symbol": "SYN",
+       "volume_usd": {
+        "h24": "900000"
+       }
+      }
+     }
+    },
+    "endpoint": "/onchain/networks/solana/tokens/Db9nfL9jn693nQYyfFLowxUUwgguPAUQdTrRBtAYqX4t",
+    "fetched_at": "2026-12-01T11:58:00+00:00"
+   },
+   "top_holders": {
+    "data": null,
+    "endpoint": "top_holders",
+    "error": "HTTP 500",
+    "status": 500
+   }
+  },
+  "mint": "Db9nfL9jn693nQYyfFLowxUUwgguPAUQdTrRBtAYqX4t",
+  "rpc": {
+   "mint_error": "getAccountInfo: HTTP 429",
+   "pools_error": "getMultipleAccounts: HTTP 429"
+  },
+  "schema": 2
+ },
+ "description": "SYNTHETIC golden vector (not market data)",
+ "expected": {
+  "as_of": "2026-12-01T12:00:00+00:00",
+  "attribution": "Data by CoinGecko API (on-chain DEX data via GeckoTerminal); on-chain verification via Solana JSON-RPC.",
+  "errors": {
+   "info": "HTTP 500",
+   "mint_error": "getAccountInfo: HTTP 429",
+   "ohlcv_day": "HTTP 500",
+   "pools_error": "getMultipleAccounts: HTTP 429",
+   "pools_multi": "HTTP 500",
+   "top_holders": "HTTP 500"
+  },
+  "exit_door": {
+   "assumptions": [
+    "Hypothetical instantaneous sale into on-chain pools paired with hard quote assets; not a live quote.",
+    "Pools are merged and treated as constant-product (x*y=k); for fee-less CPMM pools at one price this equals optimal routing.",
+    "Concentrated-liquidity pools (CLMM/DLMM/Whirlpool) are approximated by a CPMM with the same counter-asset value; real depth can be higher near the current price and lower once liquidity ranges are exhausted.",
+    "LP/protocol swap fees are NOT deducted; Token-2022 transfer fees ARE deducted when present.",
+    "No arbitrage, aggregator routing to other venues, or CEX liquidity is assumed."
+   ],
+   "holder_exit": [],
+   "largest_pool": "3SKuciWcKCoTAUY5U1LZzRx5SJiVTCfQ2hnwFzqVk6ow",
+   "pools_used": [
+    {
+     "address": "3SKuciWcKCoTAUY5U1LZzRx5SJiVTCfQ2hnwFzqVk6ow",
+     "basis": "estimate (TVL/2)",
+     "design": "unknown",
+     "exit_usd": 200000.0,
+     "name": "P-3SKu"
+    },
+    {
+     "address": "8VYw9qi5DeWgZyKxhHZJqDcunBmRvp1vLgu8QExNP2BE",
+     "basis": "estimate (TVL/2)",
+     "design": "unknown",
+     "exit_usd": 50000.0,
+     "name": "P-8VYw"
+    }
+   ],
+   "price_usd": 0.5,
+   "scenarios": {
+    "baseline": {
+     "X_tokens": 500000.0,
+     "Y_usd": 250000.0,
+     "confidence": "low",
+     "cpmm_share": 0.0,
+     "depth_usd": {
+      "-10%": 13523.13834736496,
+      "-2%": 2538.136138052649,
+      "-25%": 38675.134594812924,
+      "-50%": 103553.39059327373
+     },
+     "label": "Current modelled liquidity",
+     "measured_share": 0.0
+    },
+    "halved": {
+     "X_tokens": 250000.0,
+     "Y_usd": 125000.0,
+     "confidence": "low",
+     "cpmm_share": 0.0,
+     "depth_usd": {
+      "-10%": 6761.56917368248,
+      "-2%": 1269.0680690263246,
+      "-25%": 19337.567297406462,
+      "-50%": 51776.69529663686
+     },
+     "label": "Proportional 50% liquidity withdrawal",
+     "measured_share": 0.0
+    },
+    "largest_removed": {
+     "X_tokens": 100000.0,
+     "Y_usd": 50000.0,
+     "confidence": "low",
+     "cpmm_share": 0.0,
+     "depth_usd": {
+      "-10%": 2704.6276694729922,
+      "-2%": 507.6272276105298,
+      "-25%": 7735.026918962584,
+      "-50%": 20710.678118654745
+     },
+     "label": "Largest eligible pool removed (P-3SKu)",
+     "measured_share": 0.0
+    }
+   },
+   "status": "ok",
+   "transfer_fee": null
+  },
+  "methodology_version": "fragility-methodology/0.2",
+  "metrics": {
+   "data_completeness": {
+    "assumptions": [],
+    "confidence": "high",
+    "formula": "available inputs / required inputs",
+    "inputs": {
+     "missing": [
+      "pool_composition",
+      "onchain_pool_verification",
+      "top_holders",
+      "holder_verification",
+      "volatility",
+      "onchain_mint"
+     ]
+    },
+    "interpretation": "4 of 10 inputs available.",
+    "key": "data_completeness",
+    "limitations": [],
+    "name": "Data completeness",
+    "retrieved_at": [],
+    "sources": [],
+    "status": "ok",
+    "unit": "share",
+    "value": 0.4
+   },
+   "data_freshness": {
+    "assumptions": [],
+    "confidence": "high",
+    "formula": "max over components of (t_report - t_i)",
+    "inputs": {
+     "ages_s": {
+      "coingecko_pools": 110.0,
+      "coingecko_token": 120.0,
+      "holders_provider_update": null,
+      "onchain_mint_read": null,
+      "onchain_pool_read": null
+     },
+     "oldest": "coingecko_token"
+    },
+    "interpretation": "Oldest component: coingecko_token.",
+    "key": "data_freshness",
+    "limitations": [],
+    "name": "Data freshness",
+    "retrieved_at": [],
+    "sources": [],
+    "status": "partial",
+    "unit": "seconds",
+    "value": 120.0
+   },
+   "freeze_authority": {
+    "assumptions": [],
+    "confidence": "none",
+    "formula": "freezeAuthority of the mint account (getAccountInfo jsonParsed); cross-checked with CoinGecko token info",
+    "inputs": {},
+    "interpretation": "Unavailable: on-chain mint account not read",
+    "key": "freeze_authority",
+    "limitations": [],
+    "name": "Freeze authority",
+    "retrieved_at": [],
+    "sources": [],
+    "status": "unavailable",
+    "unit": "categorical",
+    "value": null
+   },
+   "largest_pool_share": {
+    "assumptions": [],
+    "confidence": "high",
+    "formula": "max(TVL_i)/sum(TVL_i) over core pools; HHI = sum s_i^2",
+    "inputs": {
+     "effective_pools": 1.4705882352941173,
+     "hhi": 0.6800000000000002,
+     "largest_pool": "3SKuciWcKCoTAUY5U1LZzRx5SJiVTCfQ2hnwFzqVk6ow",
+     "largest_pool_name": "P-3SKu"
+    },
+    "interpretation": "Dependence of on-chain depth on a single pool.",
+    "key": "largest_pool_share",
+    "limitations": [
+     "First page of pools only."
+    ],
+    "name": "Largest-pool concentration",
+    "retrieved_at": [
+     "2026-12-01T11:58:10+00:00"
+    ],
+    "sources": [
+     "/onchain/networks/solana/tokens/Db9nfL9jn693nQYyfFLowxUUwgguPAUQdTrRBtAYqX4t/pools"
+    ],
+    "status": "ok",
+    "unit": "share",
+    "value": 0.8
+   },
+   "liquidity_to_fdv": {
+    "assumptions": [],
+    "confidence": "medium",
+    "formula": "L_exit / FDV; L_exit = sum of counter-asset USD in core pools (on-chain verified > CoinGecko composition > TVL/2 estimate)",
+    "inputs": {
+     "core_pools": 2,
+     "estimated_pools": 2,
+     "exit_liquidity_usd": 250000.0,
+     "fdv_usd": 5000000.0
+    },
+    "interpretation": "Share of fully diluted value backed by counter-assets in on-chain pools. Reserves are not executable proceeds (see Exit Door).",
+    "key": "liquidity_to_fdv",
+    "limitations": [
+     "First page of pools only (<=20).",
+     "CEX liquidity excluded.",
+     "FDV includes locked supply."
+    ],
+    "name": "Exit liquidity / FDV",
+    "retrieved_at": [
+     "2026-12-01T11:58:00+00:00",
+     "2026-12-01T11:58:10+00:00"
+    ],
+    "sources": [
+     "/onchain/networks/solana/tokens/Db9nfL9jn693nQYyfFLowxUUwgguPAUQdTrRBtAYqX4t",
+     "/onchain/networks/solana/tokens/Db9nfL9jn693nQYyfFLowxUUwgguPAUQdTrRBtAYqX4t/pools",
+     "solana-rpc:pool state + vaults"
+    ],
+    "status": "ok",
+    "unit": "ratio",
+    "value": 0.05
+   },
+   "mint_authority": {
+    "assumptions": [],
+    "confidence": "none",
+    "formula": "mintAuthority of the mint account (getAccountInfo jsonParsed); cross-checked with CoinGecko token info",
+    "inputs": {},
+    "interpretation": "Unavailable: on-chain mint account not read",
+    "key": "mint_authority",
+    "limitations": [],
+    "name": "Mint authority",
+    "retrieved_at": [],
+    "sources": [],
+    "status": "unavailable",
+    "unit": "categorical",
+    "value": null
+   },
+   "top10_holder_share": {
+    "assumptions": [],
+    "confidence": "none",
+    "formula": "sum of the 10 largest non-pool owner balances / total supply",
+    "inputs": {},
+    "interpretation": "Unavailable: fewer than 10 non-pool holders returned",
+    "key": "top10_holder_share",
+    "limitations": [],
+    "name": "Top-10 holder concentration (ex-pools)",
+    "retrieved_at": [],
+    "sources": [],
+    "status": "unavailable",
+    "unit": "% of supply",
+    "value": null
+   },
+   "transfer_fee": {
+    "assumptions": [],
+    "confidence": "none",
+    "formula": "transferFeeConfig (current epoch)",
+    "inputs": {},
+    "interpretation": "Unavailable: mint not read on-chain",
+    "key": "transfer_fee",
+    "limitations": [],
+    "name": "Token-2022 transfer fee",
+    "retrieved_at": [],
+    "sources": [],
+    "status": "unavailable",
+    "unit": "bps",
+    "value": null
+   },
+   "turnover": {
+    "assumptions": [],
+    "confidence": "medium",
+    "formula": "V_24h / TVL over core pools",
+    "inputs": {
+     "tvl_usd": 500000.0,
+     "volume_24h_usd": 900000.0
+    },
+    "interpretation": "Times core-pool liquidity traded in 24h; >10x is typical of launch-phase or automated trading.",
+    "key": "turnover",
+    "limitations": [
+     "Volume includes bot/arbitrage and possible wash trading."
+    ],
+    "name": "24h turnover",
+    "retrieved_at": [
+     "2026-12-01T11:58:10+00:00"
+    ],
+    "sources": [
+     "/onchain/networks/solana/tokens/Db9nfL9jn693nQYyfFLowxUUwgguPAUQdTrRBtAYqX4t/pools"
+    ],
+    "status": "ok",
+    "unit": "1/day",
+    "value": 1.8
+   },
+   "volatility": {
+    "assumptions": [],
+    "confidence": "none",
+    "formula": "r = ln(C_t/C_(t-1)) over consecutive complete day candles; sigma = stdev(r, ddof=1); annualised sigma*sqrt(365)",
+    "inputs": {
+     "candles": 0,
+     "gaps_skipped": 0,
+     "resolution": "day",
+     "returns_used": 0,
+     "series": "token daily OHLCV"
+    },
+    "interpretation": "Unavailable: fewer than 7 returns (0)",
+    "key": "volatility",
+    "limitations": [
+     "Backward-looking; not a forecast.",
+     "Periods without trades are absent; returns only between consecutive candles."
+    ],
+    "name": "Historical return volatility",
+    "retrieved_at": [],
+    "sources": [
+     "ohlcv_day"
+    ],
+    "status": "unavailable",
+    "unit": "annualised",
+    "value": null
+   }
+  },
+  "pools": [
+   {
+    "address": "3SKuciWcKCoTAUY5U1LZzRx5SJiVTCfQ2hnwFzqVk6ow",
+    "core": true,
+    "counter_price_usd": 100.0,
+    "counter_symbol": "SOL",
+    "design": "unknown",
+    "dex_name": "PumpSwap",
+    "effective_tvl_usd": 400000.0,
+    "exit_basis": "estimate (TVL/2)",
+    "exit_usd": 200000.0,
+    "hard_quote": true,
+    "identity": "not-checked",
+    "implausible": false,
+    "name": "P-3SKu",
+    "onchain": null,
+    "program": null,
+    "reconciliation": null,
+    "token_price_usd": 0.5,
+    "tvl_usd": 400000.0,
+    "volume_24h_usd": 800000.0
+   },
+   {
+    "address": "8VYw9qi5DeWgZyKxhHZJqDcunBmRvp1vLgu8QExNP2BE",
+    "core": true,
+    "counter_price_usd": 1.0,
+    "counter_symbol": "USDC",
+    "design": "unknown",
+    "dex_name": "Meteora",
+    "effective_tvl_usd": 100000.0,
+    "exit_basis": "estimate (TVL/2)",
+    "exit_usd": 50000.0,
+    "hard_quote": true,
+    "identity": "not-checked",
+    "implausible": false,
+    "name": "P-8VYw",
+    "onchain": null,
+    "program": null,
+    "reconciliation": null,
+    "token_price_usd": 0.5,
+    "tvl_usd": 100000.0,
+    "volume_24h_usd": 100000.0
+   }
+  ],
+  "token": {
+   "decimals": 6.0,
+   "fdv_usd": 5000000.0,
+   "holder_count": null,
+   "image_url": null,
+   "market_cap_usd": 4000000.0,
+   "mint": "Db9nfL9jn693nQYyfFLowxUUwgguPAUQdTrRBtAYqX4t",
+   "name": "Synthetic",
+   "price_usd": 0.5,
+   "symbol": "SYN",
+   "volume_24h_usd": 900000.0
+  }
+ }
+}

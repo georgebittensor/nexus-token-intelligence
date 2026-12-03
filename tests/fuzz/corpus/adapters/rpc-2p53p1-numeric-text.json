@@ -1,0 +1,15 @@
+{
+ "id": "rpc-2p53p1-numeric-text",
+ "origin": "WS4 plan F",
+ "note": "2^53+1 in raw RPC text becomes exact text, never rounded",
+ "case": {
+  "client": "rpc",
+  "status": 200,
+  "ra": null,
+  "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"result\":{\"value\":{\"amount\":9007199254740993,\"decimals\":6}}}",
+  "literal": "9007199254740993"
+ },
+ "expect": {
+  "exactAmount": "9007199254740993"
+ }
+}

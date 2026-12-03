@@ -1,0 +1,16 @@
+{
+ "id": "m1-lenient-date-minus5",
+ "origin": "M1 sweep",
+ "note": "Date.parse('-5') is lenient in JS",
+ "base": "cpmm_verified",
+ "set": [
+  [
+   [
+    "cg",
+    "token",
+    "fetched_at"
+   ],
+   "-5"
+  ]
+ ]
+}

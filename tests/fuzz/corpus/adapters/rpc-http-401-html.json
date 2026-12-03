@@ -1,0 +1,15 @@
+{
+ "id": "rpc-http-401-html",
+ "origin": "WS4 plan F",
+ "note": "401 with an HTML body: auth-config before the body is read",
+ "case": {
+  "client": "rpc",
+  "status": 401,
+  "ra": null,
+  "body": "<html>401</html>"
+ },
+ "expect": {
+  "cause": "auth-config",
+  "calls": 1
+ }
+}

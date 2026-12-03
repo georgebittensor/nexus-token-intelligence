@@ -1,0 +1,15 @@
+{
+ "id": "cg-http-408",
+ "origin": "WS4 plan F",
+ "note": "CoinGecko 408 is transient and retried",
+ "case": {
+  "client": "cg",
+  "status": 408,
+  "ra": null,
+  "body": "{}"
+ },
+ "expect": {
+  "cause": "transient",
+  "calls": 3
+ }
+}

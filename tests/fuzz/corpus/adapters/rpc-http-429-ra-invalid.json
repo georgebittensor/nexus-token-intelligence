@@ -1,0 +1,15 @@
+{
+ "id": "rpc-http-429-ra-invalid",
+ "origin": "WS4 plan F",
+ "note": "an invalid Retry-After falls back to backoff (one retry)",
+ "case": {
+  "client": "rpc",
+  "status": 429,
+  "ra": "abc",
+  "body": "{}"
+ },
+ "expect": {
+  "cause": "rate-limited",
+  "calls": 2
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "id": "d3-percentage-bool",
+ "origin": "WS2 audit D-3",
+ "note": "percentage bool: shown as missing",
+ "base": "cpmm_verified",
+ "set": [
+  [
+   [
+    "cg",
+    "top_holders",
+    "data",
+    "data",
+    "attributes",
+    "holders",
+    0,
+    "percentage"
+   ],
+   true
+  ]
+ ],
+ "expect": {
+  "pctOfFirstHolder": null
+ }
+}
