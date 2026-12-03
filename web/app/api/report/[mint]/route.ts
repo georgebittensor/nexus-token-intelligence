@@ -12,7 +12,7 @@ export async function GET(req: Request, { params }: { params: Promise<{ mint: st
   const v = await guardedProfile(req, mint);
   if (v instanceof NextResponse) return v;
   const stamp = (v.profile.as_of ?? "snapshot").replace(/[^0-9A-Za-z]/g, "").slice(0, 15);
-  const name = `nexus-solscan_${v.profile.token.symbol ?? "token"}_${stamp}`.replace(/[^\w.-]/g, "");
+  const name = `nexus-token-intelligence_${v.profile.token.symbol ?? "token"}_${stamp}`.replace(/[^\w.-]/g, "");
   if (format === "md")
     return new NextResponse(profileMarkdown(v.profile), {
       headers: { "content-type": "text/markdown; charset=utf-8", "content-disposition": `attachment; filename="${name}.md"` },

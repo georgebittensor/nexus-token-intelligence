@@ -3,7 +3,7 @@ import "./globals.css";
 import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
 
 export const metadata: Metadata = {
-  title: { default: "NEXUS SOLSCAN: See beyond market cap", template: "%s · NEXUS SOLSCAN" },
+  title: { default: "NEXUS Token Intelligence: See beyond market cap", template: "%s · NEXUS Token Intelligence" },
   description:
     "Independent, explainable fragility analytics for Solana tokens: exit liquidity, pool concentration, holder structure, and on-chain verification of reported reserves.",
   robots: { index: false, follow: false }, // pre-release

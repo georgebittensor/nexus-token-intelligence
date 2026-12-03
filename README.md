@@ -1,4 +1,6 @@
-# NEXUS SOLSCAN
+# NEXUS Token Intelligence
+
+*Formerly developed under the working name "NEXUS SOLSCAN" (earlier commits and dated reports keep that name).*
 
 **See beyond market cap.** Explainable fragility analytics for native Solana tokens. Paste a mint and see:
 - how much real on-chain exit liquidity sits behind the price;
@@ -6,8 +8,8 @@
 - what a hypothetical sale would do (**Exit Door**);
 - whether the reserves a data provider reports match the vault balances that each pool's own on-chain state points to (**Reality Check**).
 
-> **Independent project.** Not affiliated with, endorsed by, or an official product of Solscan, CoinGecko, GeckoTerminal or the Solana Foundation.
-> *Data by [CoinGecko API](https://www.coingecko.com/en/api) · on-chain DEX data provided by [GeckoTerminal](https://www.geckoterminal.com) · on-chain verification via Solana JSON-RPC.*
+> **Independent project.** Not affiliated with, endorsed by, or an official product of CoinGecko, GeckoTerminal or the Solana Foundation.
+> *Powered by CoinGecko · Data provided by [CoinGecko](https://www.coingecko.com/en/api) · On-chain data provided by [GeckoTerminal](https://www.geckoterminal.com) · on-chain verification via Solana JSON-RPC.*
 > Informational research only, not financial advice. Exit Door results are hypothetical models, not quotes.
 
 Built for the CoinGecko *Long Tail* Solana hackathon (Analytics, Data & Media). Status: **Phase C8 (production readiness) in progress locally: the core application works and the data pipeline and CI have been hardened; not yet deployed or published.**

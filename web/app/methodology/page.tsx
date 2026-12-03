@@ -22,7 +22,7 @@ export default function Methodology() {
     <div className="mx-auto max-w-4xl pb-8">
       <header className="mt-8">
         <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-cyan">Methodology · {METHODOLOGY_VERSION}</p>
-        <h1 className="mt-2 text-3xl font-semibold">How NEXUS SOLSCAN computes what it shows</h1>
+        <h1 className="mt-2 text-3xl font-semibold">How NEXUS Token Intelligence computes what it shows</h1>
         <p className="mt-3 text-muted">Every number is either <Badge tone="emerald">observed</Badge> (reported by CoinGecko or read from Solana) or <Badge tone="amber">modelled</Badge> (Exit Door). Missing inputs are shown as unavailable and are never replaced by zero or an estimate without a label. There is no composite risk score.</p>
       </header>
 
@@ -56,7 +56,7 @@ export default function Methodology() {
           <li>Value vault balances with CoinGecko&apos;s per-pool prices; compare with reported TVL only if both observations are within 15 minutes.</li>
           <li>Status: consistent (≤ 5%), minor difference, inconsistent (&gt; 50% and &gt; $1,000), or not comparable.</li>
         </ol>
-        <p className="mt-3 text-sm text-muted">A discrepancy is reported as a data observation. It does not, by itself, establish its cause, and NEXUS SOLSCAN does not label tokens as fraudulent.</p>
+        <p className="mt-3 text-sm text-muted">A discrepancy is reported as a data observation. It does not, by itself, establish its cause, and NEXUS Token Intelligence does not label tokens as fraudulent.</p>
         <div className="mt-4 overflow-x-auto" tabIndex={0} role="region" aria-label="Supported pool programs table (scrollable)"><table className="w-full min-w-[520px] text-left text-sm">
           <caption className="pb-2 text-left text-xs text-faint">Supported pool programs (layouts validated against live pools in Phase C7)</caption>
           <thead className="text-[11px] uppercase tracking-wider text-faint"><tr><th className="py-1.5">Program</th><th>Design</th><th>Program id</th></tr></thead>
@@ -76,7 +76,7 @@ export default function Methodology() {
       </Panel>
 
       <Panel className="mt-6 border-amber/30"><h2 className="text-lg font-semibold text-amber">Disclaimer</h2>
-        <p className="mt-2 text-sm text-muted">NEXUS SOLSCAN is an independent, open-source research tool. It is not affiliated with Solscan, CoinGecko, GeckoTerminal or the Solana Foundation. Content is provided for general information only and is not financial, investment, legal or tax advice. Indicators describe observable structure and do not predict prices; Exit Door results are hypothetical and are not trading quotes or guarantees of execution. Data may be incomplete, delayed or inaccurate. Do your own research.</p>
+        <p className="mt-2 text-sm text-muted">NEXUS Token Intelligence is an independent, open-source research tool. It is not affiliated with CoinGecko, GeckoTerminal or the Solana Foundation. Content is provided for general information only and is not financial, investment, legal or tax advice. Indicators describe observable structure and do not predict prices; Exit Door results are hypothetical and are not trading quotes or guarantees of execution. Data may be incomplete, delayed or inaccurate. Do your own research.</p>
       </Panel>
       <Attribution className="mt-6" />
     </div>

@@ -52,7 +52,7 @@ test.describe("user journey (synthetic fixtures, offline)", () => {
     await expect(rc.getByText("vaults verified").first()).toBeVisible();
     await expect(rc.getByText("consistent").first()).toBeVisible();
     await expect(rc.getByRole("link", { name: /GeckoTerminal/ }).first()).toHaveAttribute("href", /geckoterminal\.com\/solana\/pools\//);
-    await expect(page.getByText(/Data by/).first()).toBeVisible(); // attribution
+    await expect(page.getByText(/Powered by/).first()).toBeVisible(); // attribution (API ToS 4.3)
     expect(external).toEqual([]);
   });
 
@@ -126,8 +126,11 @@ test.describe("user journey (synthetic fixtures, offline)", () => {
 
   test("report downloads carry attribution and correct headers", async ({ page }) => {
     const md = await page.request.get(`/api/report/${fx("cpmm_verified")}?format=md`);
-    expect(md.headers()["content-disposition"]).toMatch(/attachment; filename="nexus-solscan_SYN_/);
-    expect(await md.text()).toContain("Data by CoinGecko API");
+    expect(md.headers()["content-disposition"]).toMatch(/attachment; filename="nexus-token-intelligence_SYN_/);
+    const text = await md.text();
+    expect(text).toContain("Powered by CoinGecko");
+    expect(text).toContain("Data provided by CoinGecko (https://www.coingecko.com/en/api)");
+    expect(text).toContain("On-chain data provided by GeckoTerminal");
     expect((await page.request.get(`/api/report/${fx("cpmm_verified")}?format=pdf`)).status()).toBe(400);
   });
 });

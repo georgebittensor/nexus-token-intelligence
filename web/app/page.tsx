@@ -27,7 +27,7 @@ export default function Home() {
           See beyond market cap.
         </h1>
         <p className="mt-5 max-w-2xl text-base leading-relaxed text-muted">
-          Market cap tells you what a token is <em>priced</em> at. NEXUS SOLSCAN shows what sits behind that price: how much
+          Market cap tells you what a token is <em>priced</em> at. NEXUS Token Intelligence shows what sits behind that price: how much
           on-chain exit liquidity exists, how concentrated it is, who could use it, and whether reported reserves match what is
           actually in the pool vaults.
         </p>

@@ -3,7 +3,7 @@
   "version": "0.2.0",
   "private": true,
   "license": "MIT",
-  "description": "NEXUS SOLSCAN: explainable fragility analytics for Solana tokens (independent project)",
+  "description": "NEXUS Token Intelligence: explainable fragility analytics for Solana tokens (independent project)",
   "engines": {
     "node": ">=20.9"
   },
