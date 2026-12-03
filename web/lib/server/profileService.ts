@@ -76,7 +76,8 @@ export interface ProfileView {
   meta: PublicMeta;
 }
 
-export const dataMode = () => (process.env.NEXUS_DATA_MODE === "fixture" ? "fixture" : "live");
+/** Synthetic fixtures are never served in commercial mode (NEXUS_COMMERCIAL=1): reports there are always live. */
+export const dataMode = () => (process.env.NEXUS_DATA_MODE === "fixture" && process.env.NEXUS_COMMERCIAL !== "1" ? "fixture" : "live");
 
 /** Largest |epoch seconds| a JavaScript Date can represent (±8.64e15 ms); the chart formats every point as a date. */
 const MAX_DATE_S = 8.64e12;

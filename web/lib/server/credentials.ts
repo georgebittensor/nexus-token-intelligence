@@ -7,6 +7,7 @@ import path from "node:path";
  * Server-only CoinGecko key loading.
  * Order: COINGECKO_API_KEY env (deployment) -> key file (local dev; NEXUS_CG_KEY_FILE or
  * ~/.config/nexus-solscan/coingecko.key, must be mode 600). Never NEXT_PUBLIC_*.
+ * Commercial mode (NEXUS_COMMERCIAL=1) takes only an explicit, non-default key file: see loadCommercialKey.
  * The value is wrapped so that String()/JSON/console/inspect never reveal it.
  */
 const INSPECT = Symbol.for("nodejs.util.inspect.custom");
@@ -23,20 +24,45 @@ export class ApiKey {
 let cached: ApiKey | null | undefined;
 export function resetKeyCacheForTests() { cached = undefined; }
 
+/** The default local key file (the hackathon development key). */
+export const defaultKeyFile = (env: NodeJS.ProcessEnv = process.env) =>
+  path.join(env.HOME || os.homedir(), ".config", "nexus-solscan", "coingecko.key");
+
+/** A key from a mode-600 file, or null (missing file, readable by others, or invalid content). */
+function readKeyFile(file: string): ApiKey | null {
+  try {
+    const st = statSync(/*turbopackIgnore: true*/ file);
+    return (st.mode & 0o077) === 0 ? validate(readFileSync(/*turbopackIgnore: true*/ file, "utf8").trim()) : null;
+  } catch {
+    return null; // no file: app runs in "no key" mode and reports data as unavailable
+  }
+}
+
+/** Commercial mode (NEXUS_COMMERCIAL=1, set by the out-of-repository commercial launcher). */
+export const commercialMode = (env: NodeJS.ProcessEnv = process.env) => env.NEXUS_COMMERCIAL === "1";
+
+/**
+ * Commercial mode accepts ONLY an explicit NEXUS_CG_KEY_FILE that is neither the default (hackathon) key file nor a copy
+ * of it. A COINGECKO_API_KEY variable is refused, and so is any fallback to the default file. Anything else gives
+ * no-key mode (all CoinGecko data unavailable), so a commercial report can never be built with the hackathon key.
+ */
+function loadCommercialKey(env: NodeJS.ProcessEnv): ApiKey | null {
+  const file = env.NEXUS_CG_KEY_FILE;
+  if (!file || env.COINGECKO_API_KEY?.trim()) return null;
+  const dflt = defaultKeyFile(env);
+  if (path.resolve(file) === path.resolve(dflt)) return null;
+  const key = readKeyFile(file);
+  const hackathon = readKeyFile(dflt); // compared only, never used
+  return key && !(hackathon && hackathon.reveal() === key.reveal()) ? key : null;
+}
+
 export function loadApiKey(env: NodeJS.ProcessEnv = process.env): ApiKey | null {
   if (cached !== undefined && env === process.env) return cached;
   let key: ApiKey | null = null;
   const fromEnv = env.COINGECKO_API_KEY?.trim();
-  if (fromEnv) key = validate(fromEnv);
-  else {
-    const file = env.NEXUS_CG_KEY_FILE || path.join(os.homedir(), ".config", "nexus-solscan", "coingecko.key");
-    try {
-      const st = statSync(/*turbopackIgnore: true*/ file);
-      if ((st.mode & 0o077) === 0) key = validate(readFileSync(/*turbopackIgnore: true*/ file, "utf8").trim());
-    } catch {
-      key = null; // no file: app runs in "no key" mode and reports data as unavailable
-    }
-  }
+  if (commercialMode(env)) key = loadCommercialKey(env);
+  else if (fromEnv) key = validate(fromEnv);
+  else key = readKeyFile(env.NEXUS_CG_KEY_FILE || defaultKeyFile(env));
   if (env === process.env) cached = key;
   return key;
 }
