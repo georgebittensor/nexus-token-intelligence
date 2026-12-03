@@ -1,6 +1,6 @@
-import { expect, test } from "@playwright/test";
+import { expect } from "@playwright/test";
 import { FAKE_E2E_KEY } from "../../playwright.config";
-import { blockExternal, fx } from "./helpers";
+import { blockExternal, fx, test } from "./helpers";
 
 test.describe("user journey (synthetic fixtures, offline)", () => {
   test("homepage: purpose, fixture banner, search validation and navigation", async ({ page }) => {
@@ -114,8 +114,11 @@ test.describe("user journey (synthetic fixtures, offline)", () => {
     page.on("response", async (r) => { try { bodies.push(await r.text()); } catch { /* binary */ } });
     await page.goto(`/token/${fx("cpmm_verified")}`);
     await page.waitForLoadState("networkidle");
-    for (const u of [`/api/profile/${fx("cpmm_verified")}`, `/api/report/${fx("cpmm_verified")}?format=md`, `/api/report/${fx("cpmm_verified")}?format=json`, "/", "/methodology"])
-      bodies.push(await (await page.request.get(u)).text());
+    for (const u of [`/api/profile/${fx("cpmm_verified")}`, `/api/report/${fx("cpmm_verified")}?format=md`, `/api/report/${fx("cpmm_verified")}?format=json`, "/", "/methodology"]) {
+      const r = await page.request.get(u);
+      expect(r.status(), `${u} must be served (an error body would make this check vacuous)`).toBe(200);
+      bodies.push(await r.text());
+    }
     const all = bodies.join("\n");
     expect(all).not.toContain(FAKE_E2E_KEY);
     expect(all).not.toContain("x-cg-pro-api-key");
@@ -126,11 +129,18 @@ test.describe("user journey (synthetic fixtures, offline)", () => {
 
   test("report downloads carry attribution and correct headers", async ({ page }) => {
     const md = await page.request.get(`/api/report/${fx("cpmm_verified")}?format=md`);
-    expect(md.headers()["content-disposition"]).toMatch(/attachment; filename="nexus-token-intelligence_SYN_/);
     const text = await md.text();
+    // Status first, so a 429/5xx error body is reported as itself rather than as a missing header.
+    expect(md.status(), `Markdown report status; body: ${text.slice(0, 200)}`).toBe(200);
+    expect(md.headers()["content-type"]).toBe("text/markdown; charset=utf-8");
+    expect(md.headers()["content-disposition"]).toMatch(/attachment; filename="nexus-token-intelligence_SYN_/);
     expect(text).toContain("Powered by CoinGecko");
     expect(text).toContain("Data provided by CoinGecko (https://www.coingecko.com/en/api)");
     expect(text).toContain("On-chain data provided by GeckoTerminal");
+    const json = await page.request.get(`/api/report/${fx("cpmm_verified")}?format=json`);
+    expect(json.status()).toBe(200);
+    expect(json.headers()["content-type"]).toBe("application/json; charset=utf-8");
+    expect(json.headers()["content-disposition"]).toMatch(/attachment; filename="nexus-token-intelligence_SYN_\w+\.json"$/);
     expect((await page.request.get(`/api/report/${fx("cpmm_verified")}?format=pdf`)).status()).toBe(400);
   });
 });

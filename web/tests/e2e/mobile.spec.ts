@@ -1,5 +1,5 @@
-import { expect, test } from "@playwright/test";
-import { fx } from "./helpers";
+import { expect } from "@playwright/test";
+import { fx, test } from "./helpers";
 
 test("mobile: profile and Exit Door fit the viewport without horizontal page scroll", async ({ page }) => {
   for (const url of ["/", `/token/${fx("cpmm_verified")}`, "/methodology"]) {

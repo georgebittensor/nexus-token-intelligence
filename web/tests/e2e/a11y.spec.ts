@@ -5,8 +5,8 @@
  * still required (keyboard flow, screen-reader wording, chart comprehension).
  */
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test } from "@playwright/test";
-import { blockExternal, fx } from "./helpers";
+import { expect } from "@playwright/test";
+import { blockExternal, fx, test } from "./helpers";
 
 const TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
 const PAGES: [string, string][] = [

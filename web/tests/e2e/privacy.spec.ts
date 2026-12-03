@@ -4,16 +4,15 @@
  * the internal incomplete-holder list, and sentinel text into upstream error messages.
  */
 import { createHash } from "node:crypto";
-import { expect, test } from "@playwright/test";
+import { expect } from "@playwright/test";
 import { b58encode } from "../../lib/core/base58";
-import { blockExternal, fx } from "./helpers";
+import { blockExternal, fx, test } from "./helpers";
 
 const wallet = (i: number) => b58encode(new Uint8Array(createHash("sha256").update(`nexus-solscan-privacy-wallet-${i}`).digest()));
 const WALLETS = [1, 2, 3, 4, 5].map(wallet);
 const short = (a: string) => `${a.slice(0, 4)}…${a.slice(-4)}`;
 const PHRASE = "UPSTREAM-SENTINEL-PHRASE";
-// Own rate-limit bucket (TEST-NET-2 documentation address) so this spec never drains the bucket shared by other specs.
-test.use({ extraHTTPHeaders: { "x-forwarded-for": "198.51.100.42" } });
+// `test` from ./helpers gives every test its own rate-limit bucket, so no test can drain another's.
 
 test.describe("completeness notices", () => {
   test("an incomplete profile shows the completeness notice; a complete one does not", async ({ page }) => {
